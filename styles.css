@@ -1,0 +1,228 @@
+/* =========================================================
+   CLASE 5 — Efectos visuales CSS3: linear-gradient,
+   radial-gradient y apilamiento de fondos.
+   Paleta y variables heredadas de la Clase 4.
+   ========================================================= */
+
+:root {
+  /* Paleta base (Clase 4), definida en HSL */
+  --cream:        hsl(40, 35%, 96%);
+  --cream-dark:   hsl(38, 25%, 90%);
+  --teal:         hsl(182, 45%, 28%);
+  --teal-dark:    hsl(184, 55%, 14%);
+  --gold:         hsl(42, 75%, 55%);
+  --gold-dark:    hsl(32, 65%, 42%);
+  --text-dark:    hsl(210, 15%, 15%);
+  --text-light:   hsl(0, 0%, 100%);
+
+  /* Espaciado consistente */
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+
+  --radius: 12px;
+}
+
+/* box-sizing global, heredado de Clase 4 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: var(--text-dark);
+  background-color: var(--cream);
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+/* =========================================================
+   HERO — imagen de fondo + linear-gradient oscuro apilado
+   (background-image con múltiples capas)
+   ========================================================= */
+.hero {
+  /* Capa 1: gradiente oscuro semitransparente (alpha ajustado
+     para dejar ver la imagen sin sacrificar contraste)
+     Capa 2: imagen de fondo (placeholder remoto) */
+  background-image:
+    linear-gradient(
+      180deg,
+      hsla(184, 55%, 10%, 0.85) 0%,
+      hsla(184, 55%, 14%, 0.65) 55%,
+      hsla(184, 55%, 10%, 0.9) 100%
+    ),
+    url('https://picsum.photos/seed/setup/1200/400');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  padding: var(--space-xl) var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 340px;
+}
+
+.hero__content {
+  max-width: 640px;
+}
+
+.hero h1 {
+  color: var(--text-light);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin: 0 0 var(--space-md);
+  text-shadow: 0 2px 6px hsla(0, 0%, 0%, 0.35); /* refuerza legibilidad */
+}
+
+.hero p {
+  color: var(--text-light);
+  font-size: 1.05rem;
+  margin: 0 0 var(--space-lg);
+  opacity: 0.95;
+}
+
+/* =========================================================
+   BOTÓN — radial-gradient con colores de la paleta
+   ========================================================= */
+.btn {
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+  padding: 0.75rem 1.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-light);
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn--radial {
+  background-image: radial-gradient(
+    circle at 30% 30%,
+    var(--gold) 0%,
+    var(--gold-dark) 55%,
+    var(--teal-dark) 100%
+  );
+  box-shadow: 0 4px 10px hsla(32, 65%, 42%, 0.35);
+}
+
+.btn--radial:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px hsla(32, 65%, 42%, 0.45);
+}
+
+/* =========================================================
+   TARJETAS DE PRODUCTO (heredadas de la clase anterior)
+   ========================================================= */
+.section-title {
+  text-align: center;
+  color: var(--teal-dark);
+  margin-bottom: var(--space-lg);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-lg);
+}
+
+.card {
+  background-color: var(--text-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 4px 12px hsla(210, 15%, 15%, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.card__img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.card__body {
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex: 1;
+}
+
+.card__title {
+  margin: 0;
+  color: var(--teal-dark);
+}
+
+.card__desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: hsl(210, 10%, 35%);
+  flex: 1;
+}
+
+.card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-sm);
+}
+
+.card__price {
+  font-weight: 700;
+  color: var(--teal);
+  font-size: 1.1rem;
+}
+
+/* =========================================================
+   FOOTER — linear-gradient de 3 colores, repetido
+   ========================================================= */
+.footer {
+  padding: var(--space-lg) var(--space-md);
+  text-align: center;
+  color: var(--text-light);
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--teal) 0px,
+    var(--teal) 40px,
+    var(--gold) 40px,
+    var(--gold) 80px,
+    var(--teal-dark) 80px,
+    var(--teal-dark) 120px
+  );
+}
+
+.footer p {
+  margin: 0;
+  text-shadow: 0 1px 4px hsla(0, 0%, 0%, 0.4);
+  background-color: hsla(184, 55%, 10%, 0.35); /* leve capa para legibilidad sobre las franjas */
+  display: inline-block;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius);
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 480px) {
+  .hero {
+    min-height: 260px;
+  }
+  .card__footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+}
